@@ -24,14 +24,26 @@ Run through Ollama, one model per session: `qwen2.5:3b`, `qwen2.5:7b`, `llama3.1
 ## Requirements
 
 * Google Colab with a GPU (embeddings load on CUDA) and Google Drive access.
-* Python packages: see `requirements.txt`. Ollama is installed by the first cell.
+* Ollama is installed by the first cell.
 
 ## Files
 
 * `source_code.ipynb`: the full notebook. It has an `INPUT_MODE` setting for prose (GovReport) and for code review inputs.
 * `source_code_only_prose.ipynb`: the same pipeline with the prose path only. The code input path is removed.
 
-The two notebooks share the same pipeline, prompts and metrics.
+* `source_code_foreign_models.ipynb`: the full notebook run through the OpenAI API instead of Ollama.
+
+All three notebooks share the same pipeline, prompts and metrics.
+
+## Foreign models notebook
+
+`source_code_foreign_models.ipynb` is `source_code.ipynb` with these changes only:
+
+* Cell 3 calls the OpenAI Responses API through the same `llm_call` function. The Ollama setup is removed.
+* Cell 2 sets the OpenAI model ID, reasoning effort `low`, and an adaptive baseline. Temperature is not sent because the GPT-6.2 models reject it. The baseline is a single pass whenever the document fits in the model's input window, so map reduce is not used on GovReport.
+* A new cell adds a fourth length bucket, the 10 longest reports in the test split (151,804 to 193,646 characters). The notebook then runs 40 documents. The first 30 are the same sample as the Ollama runs when the same Google Drive cache is used.
+* The OpenAI key is read from Colab Secrets (`OPENAI_API_KEY`), the environment, or a hidden prompt. It is never saved in the notebook.
+* The model that writes the summary also judges FActScore claims, as in the Ollama runs.
 
 ## How to run
 
