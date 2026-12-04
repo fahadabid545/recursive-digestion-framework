@@ -26,9 +26,16 @@ Run through Ollama, one model per session: `qwen2.5:3b`, `qwen2.5:7b`, `llama3.1
 * Google Colab with a GPU (embeddings load on CUDA) and Google Drive access.
 * Python packages: see `requirements.txt`. Ollama is installed by the first cell.
 
+## Files
+
+* `source_code.ipynb`: the full notebook. It has an `INPUT_MODE` setting for prose (GovReport) and for code review inputs.
+* `source_code_only_prose.ipynb`: the same pipeline with the prose path only. The code input path is removed.
+
+The two notebooks share the same pipeline, prompts and metrics.
+
 ## How to run
 
-1. Open `source_code.ipynb` in Colab.
+1. Open `source_code.ipynb` in Colab (or `source_code_only_prose.ipynb` for GovReport only).
 2. In Cell 2 set `PIPELINE_MODEL` and `SYNTHESIZE`. These are the only per run settings.
 3. Run all cells. Use `EVAL_NUM_TOPICS = 1` first for a quick check.
 4. Results are written to `thesis_pipeline/runs/<model>_synth_<on|off>/outputs` in Google Drive. An interrupted run resumes from `results_incremental.pkl`.
