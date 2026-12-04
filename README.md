@@ -40,7 +40,7 @@ All three notebooks share the same pipeline, prompts and metrics.
 `source_code_foreign_models.ipynb` is `source_code.ipynb` with these changes only:
 
 * Cell 3 calls the OpenAI Responses API through the same `llm_call` function. The Ollama setup is removed.
-* Cell 2 sets the OpenAI model ID, reasoning effort `low`, and an adaptive baseline. Temperature is not sent because the GPT-6.2 models reject it. The baseline is a single pass whenever the document fits in the model's input window, so map reduce is not used on GovReport.
+* Cell 2 sets the OpenAI model ID (`gpt-5.6-luna` or `gpt-5.4-mini`), reasoning effort `none`, and an adaptive baseline. Temperature is not sent, so the API default is used. The baseline is a single pass whenever the document fits in the model's input window (272,000 tokens, the smaller of the two models), so map reduce is not used on GovReport.
 * A new cell adds a fourth length bucket, the 10 longest reports in the test split (151,804 to 193,646 characters). The notebook then runs 40 documents. The first 30 are the same sample as the Ollama runs when the same Google Drive cache is used.
 * The OpenAI key is read from Colab Secrets (`OPENAI_API_KEY`), the environment, or a hidden prompt. It is never saved in the notebook.
 * The model that writes the summary also judges FActScore claims, as in the Ollama runs.
